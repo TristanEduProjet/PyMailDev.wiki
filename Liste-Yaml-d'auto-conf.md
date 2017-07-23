@@ -6,23 +6,26 @@ FAI:
         - domaine2.fr
     params:
         in:
-            - imap:
+            p_name:
+                type: imap
                 host: srv.monfai.fr
-                protocol: ssl
+                protocol: ssl / tls / starttls / none
                 port: 123
-            - pop3:
-                host: srv.monfai.fr
-                protocol: starttls
-                port: 123
+            - p_name_2:
+                [...]
         out:
-            - auth:
-                require: true
-                same: true
             - smtp:
+                type: smtp
                 host: srv.monfai.fr
                 protocol: tls
-                port: 123
+                port: ssl / tls / starttls / none
+                require_auth: true
+                # implicit >> auth_diff: false
+            - smtp_auth:
+                [...]
+                # si authentification avec login différent
+                auth_diff: true
         prefer:
-            in: imap
+            in: p_name
             out: smtp
 ```
