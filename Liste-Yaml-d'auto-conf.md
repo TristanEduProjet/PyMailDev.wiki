@@ -7,7 +7,7 @@ FAI:
     params:
         in:
             p_name:
-                type: imap
+                type: imap / pop3
                 host: srv.monfai.fr
                 protocol: ssl / tls / starttls / none
                 port: 123
